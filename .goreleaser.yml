@@ -1,0 +1,69 @@
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: winbash-amd64
+    main: ./cmd/winbash
+    binary: winbash
+    env:
+      - CGO_ENABLED=1
+    goos:
+      - windows
+    goarch:
+      - amd64
+    ldflags:
+      - -s -w
+      - -X github.com/win-bash/cmd/winbash.version={{ .Version }}
+
+  - id: winbash-386
+    main: ./cmd/winbash
+    binary: winbash
+    env:
+      - CGO_ENABLED=1
+    goos:
+      - windows
+    goarch:
+      - 386
+    ldflags:
+      - -s -w
+      - -X github.com/win-bash/cmd/winbash.version={{ .Version }}
+
+  - id: winbash-arm64
+    main: ./cmd/winbash
+    binary: winbash
+    env:
+      - CGO_ENABLED=1
+    goos:
+      - windows
+    goarch:
+      - arm64
+    ldflags:
+      - -s -w
+      - -X github.com/win-bash/cmd/winbash.version={{ .Version }}
+
+archives:
+  - id: winbash-archive
+    formats: [zip]
+    name_template: >-
+      {{ .ProjectName }}-
+      {{- .Os }}-
+      {{- .Arch }}{{ if .Arm }}v{{ .Arm }}{{ end }}
+    wrap_in_directory: true
+    files:
+      - README.md
+      - LICENSE
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+      - Merge pull request
+      - Merge branch
+
+release:
+  prerelease: auto
+  mode: append
