@@ -41,6 +41,8 @@ Usage:
   env       环境变量管理
   service   Windows 服务管理
   archive   压缩解压工具
+  net       网络工具
+  config    配置管理
 
 使用 "winbash [command] --help" 获取帮助
 ```
@@ -111,6 +113,36 @@ winbash archive unzip --target ./output archive.zip
 
 # 查看压缩包内容
 winbash archive list archive.zip
+```
+
+### 网络工具
+
+```bash
+# HTTP GET 请求
+winbash net get --url https://httpbin.org/get --header "Accept: application/json"
+winbash net get -u https://example.com -o response.json
+
+# 文件下载（进度条、断点续传）
+winbash net download --url https://example.com/file.zip -o ./file.zip
+
+# 文件上传
+winbash net upload --url https://example.com/upload -f ./file.zip
+```
+
+### 配置管理
+
+```bash
+# JSON 读写
+winbash config json write config.json port 8080
+winbash config json read config.json
+winbash config json read config.json --format table
+winbash config json delete config.json port
+
+# YAML 读写
+winbash config yaml write config.yaml name myapp
+winbash config yaml read config.yaml
+winbash config yaml read config.yaml --format json
+winbash config yaml delete config.yaml name
 ```
 
 ## 开发
