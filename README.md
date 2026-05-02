@@ -43,6 +43,7 @@ Usage:
   archive   压缩解压工具
   net       网络工具
   config    配置管理
+  pwd       显示当前工作目录（Linux 路径格式）
 
 使用 "winbash [command] --help" 获取帮助
 ```

@@ -37,7 +37,8 @@ func Execute() error {
 	rootCmd.AddCommand(net.Cmd)
 	rootCmd.AddCommand(config.Cmd)
 
-	// Add version subcommand
+	rootCmd.AddCommand(pwdCmd)
+
 	rootCmd.AddCommand(&cobra.Command{
 		Use:   "version",
 		Short: "显示版本信息",
