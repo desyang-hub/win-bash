@@ -6,8 +6,10 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/win-bash/cmd/winbash/archive"
+	"github.com/win-bash/cmd/winbash/config"
 	"github.com/win-bash/cmd/winbash/env"
 	"github.com/win-bash/cmd/winbash/file"
+	"github.com/win-bash/cmd/winbash/net"
 	"github.com/win-bash/cmd/winbash/proc"
 	"github.com/win-bash/cmd/winbash/service"
 )
@@ -32,6 +34,8 @@ func Execute() error {
 	rootCmd.AddCommand(env.Cmd)
 	rootCmd.AddCommand(service.Cmd)
 	rootCmd.AddCommand(archive.Cmd)
+	rootCmd.AddCommand(net.Cmd)
+	rootCmd.AddCommand(config.Cmd)
 
 	// Add version subcommand
 	rootCmd.AddCommand(&cobra.Command{
