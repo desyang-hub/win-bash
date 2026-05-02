@@ -65,11 +65,13 @@ winbash file search --name "*.go" --size ">1MB" --maxdepth 5
 # 目录对比
 winbash file diff ./dir1 ./dir2
 
-# 删除文件/目录（类似 Linux rm）
-winbash file rm ./file.txt           # 交互确认 [y/N]
-winbash file rm -f ./file.txt        # 强制删除，不提示
-winbash file rm -rf ./dir/           # 递归强制删除目录
+# 删除文件/目录（类似 Linux rm，默认移入回收站可恢复）
+winbash file rm ./file.txt           # 交互确认 [y/N]，移入回收站
+winbash file rm -f ./file.txt        # 强制，移入回收站不提示
+winbash file rm -rf ./dir/           # 递归强制，移入回收站
 winbash file rm -rfv ./dir/          # 递归+强制+详细输出
+winbash file rm -p ./file.txt        # 永久删除（不可恢复）
+winbash file rm -fp ./file.txt       # 永久删除不提示
 ```
 
 ### 进程管理
